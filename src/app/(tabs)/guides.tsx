@@ -101,17 +101,16 @@ export default function GuidesScreen() {
 
                 {/* Refresh button */}
                 {!loading && (
-                    <TouchableOpacity style={guidesStyles.refreshButton}activeOpacity={0.7}onPress={loadGuides} >
+                    <TouchableOpacity style={guidesStyles.refreshButton} activeOpacity={0.7} onPress={loadGuides} >
                         <RefreshCw size={16} color={THEME.colors.primary} />
-
                         <Text style={guidesStyles.refreshButtonText}>Atualizar</Text>
                     </TouchableOpacity>
                 )}
 
                 {loading &&
                     <View style={{ alignItems: 'center', justifyContent: 'center', paddingVertical: 25, }}>
-                        {loading && (<ActivityIndicator size="large" color={THEME.colors.primary} style={{ marginTop: 20 }} />)}
-                        <Text style={{ color: THEME.colors.text, marginTop: 8, fontSize: 12, }}>Carregando guias...</Text>
+                        <Text style={{ color: THEME.colors.text, margin: 4, fontSize: 12 }}>Carregando guias...</Text>
+                        {loading && (<ActivityIndicator size="large" color={THEME.colors.primary} style={{ marginTop: 8 }} />)}
                     </View>
                 }
 
@@ -120,10 +119,7 @@ export default function GuidesScreen() {
                     {guides.map((item) => (
                         <TouchableOpacity
                             key={item.id}
-                            style={[
-                                guidesStyles.card,
-                                useGrid && responsiveStyles.guideGridCard,
-                            ]}
+                            style={[guidesStyles.card, useGrid && responsiveStyles.guideGridCard]}
                             activeOpacity={0.8}
                             accessibilityRole="button"
                             accessibilityLabel={`Abrir guia: ${item.title}`}

@@ -30,18 +30,24 @@ export default function ProfileScreen() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
 
+  const [edited, setEdited] = useState(false);
+
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    init();
+    checkLoginStatus();
   }, []);
 
-  async function handleChangeAppTheme(theme: "auto" | "dark" | "light") {
-  }
+  useEffect(() => {
+    checkIfEdited();
+  }, [name, email, phone]);
 
-  async function init() {
+  // async function handleChangeAppTheme(theme: "auto" | "dark" | "light") {
+  // }
+
+  async function checkLoginStatus() {
     if (!(await isLoggedIn())) {
       router.replace("/(auth)/login");
       return;
@@ -54,7 +60,9 @@ export default function ProfileScreen() {
     try {
       setLoading(true);
       setError(null);
+
       const userData = await getMyProfile();
+
       setUser(userData);
       setName(userData.name ?? "");
       setEmail(userData.email ?? "");
@@ -74,14 +82,25 @@ export default function ProfileScreen() {
     }
   }
 
+  async function checkIfEdited() {
+    if (user) {
+      const isEdited = name !== user.name || email !== user.email || phone !== user.phone;
+      setEdited(isEdited);
+    }
+  }
+
   async function handleSave() {
     try {
       setSaving(true);
       const updatedUser = await updateMyProfile({ name, email, phone });
+
       setUser(updatedUser);
       setEmail(updatedUser.email ?? "");
       setPhone(updatedUser.phone ?? "");
+
       showAlert("Perfil atualizado", "Seus dados foram salvos.");
+
+      setEdited(false);
     } catch (e) {
       showAlert("Erro ao salvar perfil", getErrorMessage(e));
     } finally {
@@ -97,7 +116,8 @@ export default function ProfileScreen() {
   if (loading) {
     return (
       <SafeAreaView style={[profileStyles.container, { justifyContent: "center", alignItems: "center" },]}>
-        <ActivityIndicator size="large" color={THEME.colors.primary} />
+        <Text style={{ color: THEME.colors.text, margin: 4, fontSize: 12 }}>Carregando perfil...</Text>
+        <ActivityIndicator size="large" color={THEME.colors.primary} style={{ marginTop: 8 }} />
       </SafeAreaView>
     );
   }
@@ -237,17 +257,16 @@ export default function ProfileScreen() {
           </View>
 
           {/* Save button */}
-          <TouchableOpacity
+          {/* // ! Now only visible when there are changes to save :D */}
+          {edited && (<TouchableOpacity
             style={profileStyles.defaultButton}
             activeOpacity={0.8}
             onPress={handleSave}
             disabled={saving}
             accessibilityRole="button" >
 
-            <Text style={profileStyles.buttonTextExit}>
-              {saving ? "SALVANDO..." : "SALVAR"}
-            </Text>
-          </TouchableOpacity>
+            <Text style={profileStyles.buttonTextExit}>{saving ? "SALVANDO..." : "SALVAR"}</Text>
+          </TouchableOpacity>)}
 
           <View style={profileStyles.cardDivider} />
 
@@ -266,9 +285,7 @@ export default function ProfileScreen() {
           </View>
         </View>
 
-        {error !== null && (
-          <Text style={profileStyles.sectionHint}>{error}</Text>
-        )}
+        {error !== null && (<Text style={profileStyles.sectionHint}>{error}</Text>)}
 
       </ScrollView>
     </SafeAreaView >

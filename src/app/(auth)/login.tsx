@@ -53,7 +53,7 @@ export default function LoginScreen() {
   if (loading) {
     return (
       <SafeAreaView style={[authStyles.container, { justifyContent: 'center', alignItems: 'center' }]}>
-        <Text style={authStyles.buttonText}>Autenticando usuário. Você será redirecionado.</Text>
+        <Text style={[authStyles.buttonText, { margin: 16 }]}>Autenticando usuário. Você será redirecionado.</Text>
         <ActivityIndicator size="large" color={THEME.colors.primary} />
       </SafeAreaView>
     );

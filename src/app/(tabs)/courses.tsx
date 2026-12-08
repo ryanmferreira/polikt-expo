@@ -13,8 +13,10 @@ import { RESPONSIVE_BREAKPOINT, responsiveStyles } from '../../styles/responsive
 
 export default function CoursesScreen() {
     const router = useRouter();
+
     const { width } = useWindowDimensions();
     const useGrid = Platform.OS === 'web' && width >= RESPONSIVE_BREAKPOINT;
+
     const [courses, setCourses] = useState<Course[]>([]);
     const [modulesCount, setModulesCount] = useState<Record<number, number>>({});
     const [loading, setLoading] = useState(true);
@@ -145,8 +147,8 @@ export default function CoursesScreen() {
 
                 {loading && (
                     <View style={{ paddingVertical: 25, justifyContent: 'center', alignItems: 'center' }}>
-                        <ActivityIndicator size="large" color={THEME.colors.primary} style={{ marginTop: 20 }} />
-                        <Text style={{ marginTop: 8, fontSize: 12, color: THEME.colors.text }}>Carregando cursos...</Text>
+                        <Text style={{ color: THEME.colors.text, margin: 4, fontSize: 12 }}>Carregando cursos...</Text>
+                        <ActivityIndicator size="large" color={THEME.colors.primary} style={{ marginTop: 8 }} />
                     </View>
                 )}
 
@@ -159,38 +161,22 @@ export default function CoursesScreen() {
                             accessibilityRole="button"
                             accessibilityLabel={`Abrir curso: ${item.title}`}
                             onPress={() => router.push(`/courses/${item.id}`)}
-                            style={[
-                                coursesStyles.exploreCard,
-                                useGrid && responsiveStyles.gridCard,
-                            ]}>
+                            style={[coursesStyles.exploreCard, useGrid && responsiveStyles.gridCard,]}>
 
-                            {item.coverImage ? (
-                                <Image
-                                    source={{ uri: item.coverImage }}
-                                    style={coursesStyles.exploreCardImage}
-                                    resizeMode="cover"
-                                />
-                            ) : (
-                                <View style={coursesStyles.exploreCardImagePlaceholder}>
-                                    <BookOpen size={38} color={THEME.colors.primary} />
-                                </View>
-                            )}
+                            {item.coverImage ?
+                                (<Image source={{ uri: item.coverImage }} style={coursesStyles.exploreCardImage} resizeMode="cover" />) :
+                                (<View style={coursesStyles.exploreCardImagePlaceholder}><BookOpen size={38} color={THEME.colors.primary} /></View>)
+                            }
 
                             <View style={coursesStyles.exploreCardContent}>
-                                <Text style={coursesStyles.exploreCourseTitle} numberOfLines={2}>
-                                    {item.title}
-                                </Text>
+                                <Text style={coursesStyles.exploreCourseTitle} numberOfLines={2}>{item.title}</Text>
 
-                                <Text style={coursesStyles.courseDesc} numberOfLines={2}>
-                                    {item.description}
-                                </Text>
+                                <Text style={coursesStyles.courseDesc} numberOfLines={2}>{item.description}</Text>
 
                                 <View style={coursesStyles.cardDivider} />
 
                                 <View style={coursesStyles.exploreFooter}>
-                                    <Text style={coursesStyles.exploreFooterInfo}>
-                                        {modulesCount[item.id] ?? 0} Módulos
-                                    </Text>
+                                    <Text style={coursesStyles.exploreFooterInfo}>{modulesCount[item.id] ?? 0} Módulos</Text>
 
                                     {/* Visual button only: the whole card handles the navigation */}
                                     <View style={coursesStyles.actionButton}>

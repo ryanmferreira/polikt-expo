@@ -70,7 +70,7 @@ export default function RegisterScreen() {
     if (loading) {
         return (
             <SafeAreaView style={[authStyles.container, { justifyContent: 'center', alignItems: 'center' }]}>
-                <Text style={authStyles.buttonText}>Cadastrando usuário. Você será redirecionado.</Text>
+                <Text style={[authStyles.buttonText, { margin: 16 }]}>Cadastrando usuário. Você será redirecionado.</Text>
                 <ActivityIndicator size="large" color={THEME.colors.primary} />
             </SafeAreaView>
         );
