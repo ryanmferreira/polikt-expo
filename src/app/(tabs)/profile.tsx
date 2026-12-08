@@ -13,6 +13,7 @@ import { User as UserModel } from "@/models/user";
 import { ApiError, getErrorMessage } from "@/services/api";
 import { clearToken, isLoggedIn } from "@/services/token";
 import { getMyProfile, updateMyProfile } from "@/services/users";
+
 import { showAlert } from "@/utils/alert";
 
 import { profileStyles } from "../../styles/profileStyles";
@@ -95,12 +96,7 @@ export default function ProfileScreen() {
 
   if (loading) {
     return (
-      <SafeAreaView
-        style={[
-          profileStyles.container,
-          { justifyContent: "center", alignItems: "center" },
-        ]}
-      >
+      <SafeAreaView style={[profileStyles.container, { justifyContent: "center", alignItems: "center" },]}>
         <ActivityIndicator size="large" color={THEME.colors.primary} />
       </SafeAreaView>
     );
@@ -136,67 +132,63 @@ export default function ProfileScreen() {
         </View>
 
         {/* Choose theme */}
-        <Text style={profileStyles.sectionHeading}>APARÊNCIA</Text>
+        <View style={profileStyles.fieldLabelRow}>
+          <Text style={profileStyles.sectionHeading}>APARÊNCIA</Text>
+          <Text style={profileStyles.sectionHint}>Disponível em breve</Text>
+        </View>
 
         <View style={profileStyles.filterRow}>
           <TouchableOpacity
-            style={
-              activeTheme === "auto" ? profileStyles.filterButtonActive : profileStyles.filterButtonInactive
-            }
-            onPress={() => { setActiveTheme("auto"); handleChangeAppTheme("auto") }}
+            style={activeTheme === "auto" ? profileStyles.filterButtonActive : profileStyles.filterButtonInactive}
+            // onPress={() => { setActiveTheme("auto"); handleChangeAppTheme("auto") }}
             activeOpacity={0.8}
             accessibilityRole="button"
             accessibilityLabel="Tema automático"
-            accessibilityState={{ selected: activeTheme === "auto" }}
-          >
+            accessibilityState={{ selected: activeTheme === "auto" }} >
             <MonitorCog size={15} color={activeTheme === "auto" ? THEME.colors.onPrimary : THEME.colors.primary} />
             <Text style={activeTheme === "auto" ? profileStyles.filterTextActive : profileStyles.filterTextInactive}>Auto</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={
-              activeTheme === "dark" ? profileStyles.filterButtonActive : profileStyles.filterButtonInactive
-            }
-            onPress={() => { setActiveTheme("dark"); handleChangeAppTheme("dark") }}
+            style={activeTheme === "dark" ? profileStyles.filterButtonActive : profileStyles.filterButtonInactive}
+            // onPress={() => { setActiveTheme("dark"); handleChangeAppTheme("dark") }}
             activeOpacity={0.8}
             accessibilityRole="button"
             accessibilityLabel="Tema escuro"
-            accessibilityState={{ selected: activeTheme === "dark" }}
-          >
+            accessibilityState={{ selected: activeTheme === "dark" }} >
             <Moon size={15} color={activeTheme === "dark" ? THEME.colors.onPrimary : THEME.colors.primary} />
             <Text style={activeTheme === "dark" ? profileStyles.filterTextActive : profileStyles.filterTextInactive}>Escuro</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={
-              activeTheme === "light" ? profileStyles.filterButtonActive : profileStyles.filterButtonInactive
-            }
-            onPress={() => { setActiveTheme("light"); handleChangeAppTheme("light") }}
+            style={activeTheme === "light" ? profileStyles.filterButtonActive : profileStyles.filterButtonInactive}
+            // onPress={() => { setActiveTheme("light"); handleChangeAppTheme("light") }}
             activeOpacity={0.8}
             accessibilityRole="button"
             accessibilityLabel="Tema claro"
-            accessibilityState={{ selected: activeTheme === "light" }}
-          >
+            accessibilityState={{ selected: activeTheme === "light" }} >
             <Sun size={15} color={activeTheme === "light" ? THEME.colors.onPrimary : THEME.colors.primary} />
             <Text style={activeTheme === "light" ? profileStyles.filterTextActive : profileStyles.filterTextInactive}>Claro</Text>
           </TouchableOpacity>
         </View>
 
-        <Text style={profileStyles.sectionHeading}>NOTIFICAÇÕES</Text>
+        <View style={profileStyles.fieldLabelRow}>
+          <Text style={profileStyles.sectionHeading}>NOTIFICAÇÕES</Text>
+          <Text style={profileStyles.sectionHint}>Disponível em breve</Text>
+        </View>
 
         {/* Notification */}
         <View style={profileStyles.notificationCard}>
           <View style={profileStyles.notificationDescription}>
             <Text style={profileStyles.text}>Notificações</Text>
-            <Text style={profileStyles.sectionHint}>Disponível em breve</Text>
           </View>
+
           <Switch
             trackColor={{ false: THEME.colors.surfaceAlt, true: THEME.colors.primary }}
             thumbColor={notification ? THEME.colors.primary : THEME.colors.text}
             value={notification}
             disabled={true}
-            onValueChange={setNotification}
-          />
+            onValueChange={setNotification} />
         </View>
 
         <Text style={profileStyles.sectionHeading}>USUÁRIO</Text>
@@ -243,24 +235,24 @@ export default function ProfileScreen() {
               keyboardType="phone-pad"
             />
           </View>
+
+          {/* Save button */}
+          <TouchableOpacity
+            style={profileStyles.defaultButton}
+            activeOpacity={0.8}
+            onPress={handleSave}
+            disabled={saving}
+            accessibilityRole="button"
+          >
+            <Text style={profileStyles.buttonTextExit}>
+              {saving ? "SALVANDO..." : "SALVAR"}
+            </Text>
+          </TouchableOpacity>
         </View>
 
         {error !== null && (
           <Text style={profileStyles.sectionHint}>{error}</Text>
         )}
-
-        {/* Save button */}
-        <TouchableOpacity
-          style={profileStyles.defaultButton}
-          activeOpacity={0.8}
-          onPress={handleSave}
-          disabled={saving}
-          accessibilityRole="button"
-        >
-          <Text style={profileStyles.buttonTextExit}>
-            {saving ? "SALVANDO..." : "SALVAR"}
-          </Text>
-        </TouchableOpacity>
 
         <View style={profileStyles.actionContainer}>
           {/* Logout button */}

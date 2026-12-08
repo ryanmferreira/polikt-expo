@@ -3,7 +3,7 @@ import { apiFetch } from "@/services/api";
 import { isLoggedIn } from "@/services/token";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function App() {
@@ -12,48 +12,62 @@ export default function App() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
-    function checkApiReachability() {
+    async function initializeApp() {
         try {
             setLoading(true);
             setError(null);
 
-            const data = apiFetch("/");
-        }
-        catch (error) {
-            setError('Não foi possível conectar-se ao servidor.');
+            await apiFetch("/");
+        } catch {
+            setLoading(false);
+            setError("Não foi possível conectar-se ao servidor.");
         } finally {
             setLoading(false);
         }
-    }
 
-    async function checkAuth() {
         const logged = await isLoggedIn();
-
-        if (logged) {
-            router.replace("/(tabs)/home");
-        } else {
-            router.replace("/(auth)/login");
-        }
+        router.replace(logged ? "/(tabs)/home" : "/(auth)/login");
     }
+
+    useEffect(() => {
+        initializeApp();
+    }, []);
 
     if (loading) {
         return (
-            <SafeAreaView style={[{ flex: 1, backgroundColor: THEME.colors.background, }, { justifyContent: 'center', alignItems: 'center' }]}>
-                <Text style={[{ color: THEME.colors.textMuted, margin: 16 }]}>Bem-vindo ao Polikt. Por favor, aguarde enquanto nosso sistema se conecta à API...</Text>
+            <SafeAreaView style={styles.container}>
+                <Text style={styles.text}>Bem-vindo ao Polikt. Por favor, aguarde enquanto nosso sistema se conecta à API...</Text>
                 <ActivityIndicator size="large" color={THEME.colors.primary} />
             </SafeAreaView>
         );
     }
 
+    if (error) {
+        return (
+            <SafeAreaView style={styles.container}>
+                <Text style={styles.text}>{error}</Text>
+                <Pressable onPress={initializeApp}>
+                    <Text style={styles.reloadButton}>Tentar novamente</Text>
+                </Pressable>
+            </SafeAreaView>
+        );
+    }
 
-    useEffect(() => {
-        checkApiReachability();
-        checkAuth();
-    }, []);
-
-    return (
-        <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: THEME.colors.background }}>
-            <ActivityIndicator color={THEME.colors.primary} />
-        </View>
-    );
+    return null;
 }
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        backgroundColor: THEME.colors.background
+    },
+    text: {
+        color: THEME.colors.textMuted,
+        margin: 16
+    },
+    reloadButton: {
+        color: THEME.colors.primary
+    },
+});

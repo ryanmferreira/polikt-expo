@@ -146,7 +146,7 @@ export const profileStyles = StyleSheet.create({
         borderRightWidth: 0,
         borderBottomWidth: 0,
         borderColor: THEME.colors.border,
-        borderRadius: THEME.borderRadius.rounded,
+        borderRadius: THEME.borderRadius.default,
         paddingHorizontal: THEME.spacing.buttonHorizontal,
         paddingVertical: THEME.spacing.buttonVertical,
         gap: 12,
