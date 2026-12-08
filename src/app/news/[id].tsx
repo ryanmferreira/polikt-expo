@@ -26,14 +26,12 @@ export default function ArticleScreen() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
-    const [reloadKey, setReloadKey] = useState(0);
-
     // Update the news when the id changes (attention to the end of the line)
     useEffect(() => {
         if (id) {
             loadNews();
         }
-    }, [id, reloadKey]);
+    }, [id]);
 
     async function loadNews() {
         try {

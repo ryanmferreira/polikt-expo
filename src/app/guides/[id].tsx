@@ -29,9 +29,6 @@ export default function GuideScreen() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
-
-    const [reloadKey, setReloadKey] = useState(0);
-
     const guideId = Array.isArray(id) ? id[0] : id;
 
     // Update the guide when the id changes (attention to the end of the line)
@@ -39,7 +36,7 @@ export default function GuideScreen() {
         if (guideId) {
             loadGuide();
         }
-    }, [guideId, reloadKey]);
+    }, [guideId]);
 
     async function loadGuide() {
         try {
