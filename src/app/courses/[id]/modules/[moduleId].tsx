@@ -80,6 +80,7 @@ export default function ModuleContentScreen() {
     if (loading) {
         return (
             <SafeAreaView style={[coursesStyles.container, { justifyContent: 'center', alignItems: 'center' }]}>
+                <Text style={coursesStyles.stepEmpty}>Carregando módulo...</Text>
                 <ActivityIndicator size="large" color={THEME.colors.primary} />
             </SafeAreaView>
         );

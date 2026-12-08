@@ -319,6 +319,7 @@ export const coursesStyles = StyleSheet.create({
         color: THEME.colors.textMuted,
         fontSize: 14,
         lineHeight: 20,
+        margin: 16
     },
 
     buttonsRow: {

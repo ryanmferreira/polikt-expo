@@ -196,9 +196,9 @@ export default function ProfileScreen() {
         {/* Account */}
         <View style={[profileStyles.card, profileStyles.formCard]}>
           <Text style={profileStyles.accountHeading}>DADOS DA CONTA</Text>
-          <Text style={profileStyles.accountDescription}>
-            Informações de contato vinculadas à sua conta.
-          </Text>
+
+          <Text style={profileStyles.accountDescription}>Informações de contato vinculadas à sua conta.</Text>
+
           <View style={profileStyles.cardDivider} />
 
           {/* Email */}
@@ -242,31 +242,34 @@ export default function ProfileScreen() {
             activeOpacity={0.8}
             onPress={handleSave}
             disabled={saving}
-            accessibilityRole="button"
-          >
+            accessibilityRole="button" >
+
             <Text style={profileStyles.buttonTextExit}>
               {saving ? "SALVANDO..." : "SALVAR"}
             </Text>
           </TouchableOpacity>
+
+          <View style={profileStyles.cardDivider} />
+
+          <View style={profileStyles.actionContainer}>
+            {/* Settings button */}
+            <TouchableOpacity style={[profileStyles.defaultButton, profileStyles.buttonSettings]} activeOpacity={0.8} accessibilityRole="button">
+              <SettingsIcon size={16} color={THEME.colors.text} />
+              <Text style={profileStyles.buttonTextSettings}>CONFIGURAÇÕES</Text>
+            </TouchableOpacity>
+
+            {/* Logout button */}
+            <TouchableOpacity style={[profileStyles.defaultButton, profileStyles.buttonExit]} activeOpacity={0.8} onPress={handleLogout} accessibilityRole="button">
+              <LogOut size={16} color={THEME.colors.onPrimary} />
+              <Text style={profileStyles.buttonTextExit}>SAIR</Text>
+            </TouchableOpacity>
+          </View>
         </View>
 
         {error !== null && (
           <Text style={profileStyles.sectionHint}>{error}</Text>
         )}
 
-        <View style={profileStyles.actionContainer}>
-          {/* Logout button */}
-          <TouchableOpacity style={[profileStyles.defaultButton, profileStyles.buttonExit]} activeOpacity={0.8} onPress={handleLogout} accessibilityRole="button">
-            <LogOut size={16} color={THEME.colors.onPrimary} />
-            <Text style={profileStyles.buttonTextExit}>SAIR</Text>
-          </TouchableOpacity>
-
-          {/* Settings button */}
-          <TouchableOpacity style={[profileStyles.defaultButton, profileStyles.buttonSettings]} activeOpacity={0.8} accessibilityRole="button">
-            <SettingsIcon size={16} color={THEME.colors.text} />
-            <Text style={profileStyles.buttonTextSettings}>CONFIGURAÇÕES</Text>
-          </TouchableOpacity>
-        </View>
       </ScrollView>
     </SafeAreaView >
   );

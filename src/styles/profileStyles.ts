@@ -206,7 +206,6 @@ export const profileStyles = StyleSheet.create({
         gap: 12,
     },
 
-    // Button
     defaultButton: {
         flex: 1,
         minHeight: 46,

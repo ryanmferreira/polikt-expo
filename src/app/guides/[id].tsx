@@ -13,6 +13,7 @@ import Markdown from 'react-native-markdown-display';
 
 import { markdownStyles } from '@/styles/markdownStyles';
 import { guidesStyles } from '../../styles/guideStyles';
+
 import { responsiveStyles, WIDE_LAYOUT_BREAKPOINT } from '../../styles/responsiveStyles';
 
 export default function GuideScreen() {
@@ -51,7 +52,6 @@ export default function GuideScreen() {
             setGuide(guideData);
             setSteps(stepsData);
         } catch {
-            // TODO: Error handling
             setGuide(null);
             setSteps([]);
             setError('Não foi possível carregar este guia.');
@@ -84,6 +84,7 @@ export default function GuideScreen() {
     if (loading) {
         return (
             <SafeAreaView style={[guidesStyles.container, { justifyContent: 'center', alignItems: 'center' }]}>
+                <Text style={guidesStyles.stepEmpty}>Carregando guia...</Text>
                 <ActivityIndicator size="large" color={THEME.colors.primary} />
             </SafeAreaView>
         );

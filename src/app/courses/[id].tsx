@@ -64,6 +64,7 @@ export default function CourseDetailScreen() {
     if (loading) {
         return (
             <SafeAreaView style={[coursesStyles.container, { justifyContent: 'center', alignItems: 'center' }]}>
+                <Text style={coursesStyles.stepEmpty}>Carregando curso...</Text>
                 <ActivityIndicator size="large" color={THEME.colors.primary} />
             </SafeAreaView>
         );

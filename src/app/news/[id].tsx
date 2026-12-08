@@ -62,6 +62,7 @@ export default function ArticleScreen() {
     if (loading) {
         return (
             <SafeAreaView style={[styles.container, { justifyContent: 'center', alignItems: 'center' }]}>
+                <Text style={styles.newsEmpty}>Carregando notícia...</Text>
                 <ActivityIndicator size="large" color={THEME.colors.primary} />
             </SafeAreaView>
         );
